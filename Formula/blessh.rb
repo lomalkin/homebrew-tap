@@ -6,8 +6,8 @@
 class Blessh < Formula
   desc "SSH over Bluetooth Low Energy"
   homepage "https://github.com/lomalkin/blessh"
-  url "https://github.com/lomalkin/blessh/releases/download/blessh-v0.3.1/blessh-0.3.1-macos.tar.gz"
-  sha256 "3a21b5950cdf7fc4cc2d4fff7e2d041f9c5592c73212a49f7315bd28a235c2f3"
+  url "https://github.com/lomalkin/blessh/releases/download/blessh-v0.3.2/blessh-0.3.2-macos.tar.gz"
+  sha256 "a0894f742127471b22fe64dbdb02f3ffdfe793be8f6afc67ff287780e2a92391"
   license "BSD-2-Clause"
 
   depends_on :macos
