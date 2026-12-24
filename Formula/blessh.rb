@@ -6,8 +6,8 @@
 class Blessh < Formula
   desc "SSH over Bluetooth Low Energy"
   homepage "https://blessh.org"
-  url "https://github.com/lomalkin/blessh/releases/download/blessh-v0.3.3/blessh-0.3.3-macos.tar.gz"
-  sha256 "cb06c1e13d5382dde73dc59209cbdf4aab05e318edf5991d986ded1467685bd0"
+  url "https://github.com/lomalkin/blessh/releases/download/blessh-v0.3.4/blessh-0.3.4-macos.tar.gz"
+  sha256 "e3d5665ce8d0d6b516330fb24a5403060e4e8494164554e015f52b114d0e25b5"
   license "BSD-2-Clause"
 
   depends_on :macos
@@ -54,17 +54,16 @@ class Blessh < Formula
 
   def caveats
     <<~EOS
-      Connect to a server nearby (macOS asks once whether blessh may use
-      Bluetooth):
-        blessh scan
-        blessh user@server
+      Connect to a blessh server nearby:
+        blessh                # interactive (no arguments): scan and pick a server
+        blessh user@server    # connect to a specific server
+      macOS asks once for permission to use Bluetooth.
 
-      Serve this Mac over Bluetooth (asks for sudo once, to set up sshd on
-      127.0.0.1; Remote Login does not have to be on):
-        blessh server enable
-      It runs as the Homebrew service blessh; stop it and remove the sshd
-      setup with:
-        blessh server disable
+      Run a blessh server on this Mac:
+        blessh server enable     # asks for sudo once
+        blessh server disable    # stops the server and removes its sshd setup
+      Remote Login does not need to be on.
+      The server restarts itself after an upgrade.
     EOS
   end
 
